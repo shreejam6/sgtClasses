@@ -860,6 +860,75 @@ html,body{overflow-x:hidden;max-width:100%}
   .hs-title{font-size:2rem}
   .s-hero h1{font-size:1.9rem}
 }
+/* ===== Compact layout: less empty space, fewer scrolls ===== */
+section{padding:56px 0}
+.stats{padding-top:32px}
+.sec-head{margin-bottom:28px}
+.sec-head p{margin-top:.5rem}
+.flip{height:180px}
+.finder{margin-top:36px;padding:32px;gap:28px}
+.course{padding:22px}
+.course ul{margin:.6rem 0 1rem}
+.offer-main{padding:30px}
+.yt-actions{margin-top:18px}
+.mentor{gap:40px}
+.mentor-visual{max-width:360px}
+.gallery{grid-auto-rows:160px}
+.facts{margin-top:32px;padding:22px}
+.map,.map iframe{min-height:280px}
+footer{padding:44px 0 20px}
+.sec-head{max-width:920px}
+@media (min-width:761px){
+  .contact .form{grid-template-columns:1fr 1fr;column-gap:.8rem}
+  .contact .form label:nth-of-type(5),.contact .form button,.contact .form small{grid-column:1 / -1}
+}
+/* side-swipe rows (phones) */
+.swipe-row::-webkit-scrollbar{display:none}
+@media (max-width:760px){
+  section{padding:40px 0}
+  .stats{padding-top:20px}
+  .sec-head{margin-bottom:18px}
+  .sec-head h2{font-size:1.6rem}
+  .sec-head p{font-size:.95rem}
+  /* stats: compact 2x2 */
+  .stats-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:14px 10px}
+  .stat .ic{width:36px;height:36px;font-size:1.1rem;margin-bottom:6px}
+  .stat .num{font-size:1.7rem}
+  .stat p{font-size:.8rem;line-height:1.3}
+  /* why: 2 columns of small cards */
+  .why-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .flip{height:150px}
+  .front,.back{padding:14px}
+  .front .ic{width:38px;height:38px;font-size:1.2rem;margin-bottom:.5rem}
+  .front h3{font-size:.95rem;line-height:1.25}
+  .front small{font-size:.72rem}
+  .back h3{font-size:.95rem}.back p{font-size:.78rem;line-height:1.4}
+  .finder{margin-top:24px;padding:22px}
+  /* courses, reels, offers: swipe sideways instead of a long stack */
+  .course-grid,.reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none}
+  .course-grid>*{flex:0 0 82%;scroll-snap-align:start}
+  .reels>*{flex:0 0 44%;scroll-snap-align:start}
+  .course-grid::-webkit-scrollbar,.reels::-webkit-scrollbar{display:none}
+  .offer-main{padding:22px}
+  .mini-offer{padding:14px}
+  /* mentor */
+  .mentor{gap:24px}
+  .mentor-visual{max-width:250px}
+  /* life gallery: tight 3-column grid */
+  .gallery{grid-template-columns:repeat(3,1fr);grid-auto-rows:100px;gap:6px}
+  .gallery .g{grid-column:auto!important;grid-row:auto!important}
+  .gallery figcaption{display:none}
+  /* faq + facts */
+  .facts{grid-template-columns:1fr 1fr;gap:10px;padding:16px;font-size:.82rem;margin-top:22px}
+  /* contact */
+  .cta{padding:22px}
+  .map,.map iframe{min-height:200px}
+  /* footer: 2 columns */
+  footer{padding:32px 0 16px}
+  .f-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .f-grid>:first-child{grid-column:1 / -1}
+}
 @media (max-width:420px){
   .hs-cta{max-width:calc(100% - 52px)}
   .s-hero .hs-cta{flex-wrap:nowrap}
