@@ -1369,7 +1369,7 @@ const RANKERS = [
   { name: "Ranker Name 5", rank: "AIR 25", exam: "CA Foundation",    photo: "" },
   { name: "Ranker Name 6", rank: "AIR 33", exam: "CA Intermediate",  photo: "" }
 ];
-const RANKER_POPUP_EVERY = 10000; // ms between ranker popups (10 seconds)
+const RANKER_POPUP_EVERY = 10000; // ms of gap (popup hidden) before the next ranker popup (10 seconds)
 const RANKER_POPUP_SHOWN = 5000;  // ms each popup stays visible
 
 // YouTube lectures shown in the Videos section (first one is the big featured video).
@@ -1474,17 +1474,18 @@ $$(".flip").forEach(f => f.onclick = () => f.classList.toggle("on"));
 // Rankers section
 $("#rankScroller").innerHTML = RANKERS.map(r => `<div class="rank-card"><span class="rank-badge">${r.rank}</span>${avatarHTML(r)}<h4>${r.name}</h4><p>${r.exam}</p></div>`).join("");
 
-// Ranker popup: bottom-left, every 10 seconds
+// Ranker popup: bottom-left — shows for RANKER_POPUP_SHOWN, then stays hidden a full RANKER_POPUP_EVERY before the next
 let ti = 0, toastOff = false;
 function showToast(){
-  if (toastOff || $("#modal").classList.contains("show")) return;
+  if (toastOff) return;
+  if ($("#modal").classList.contains("show") || document.hidden) { setTimeout(showToast, RANKER_POPUP_EVERY); return; }
   const r = RANKERS[ti++ % RANKERS.length], t = $("#toast");
   $("#toastAv").outerHTML = avatarHTML(r, "toastAv");
   $("#toastName").textContent = r.name; $("#toastRank").textContent = r.rank; $("#toastExam").textContent = r.exam;
   t.classList.remove("show"); void t.offsetWidth; t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), RANKER_POPUP_SHOWN);
+  setTimeout(() => { t.classList.remove("show"); setTimeout(showToast, RANKER_POPUP_EVERY); }, RANKER_POPUP_SHOWN);
 }
-setTimeout(showToast, 3000); setInterval(showToast, RANKER_POPUP_EVERY);
+setTimeout(showToast, RANKER_POPUP_EVERY);
 $("#toastX").onclick = () => { toastOff = true; $("#toast").classList.remove("show"); };
 
 // Course finder
