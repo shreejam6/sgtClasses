@@ -831,6 +831,40 @@ footer a:hover{color:var(--yellow)}
   .toast{left:10px;bottom:14px;max-width:calc(100vw - 80px)}
   .to-top{right:16px;bottom:130px}
 }
+
+/* ===== Phone fixes (kept last so they win) ===== */
+html,body{overflow-x:hidden;max-width:100%}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.mentor-sec{overflow:hidden}
+@media (max-width:760px){
+  .hs{height:auto;min-height:calc(660px + var(--hdr))}
+  .hs-content{justify-content:flex-start;padding-top:22px;height:auto}
+  .hs-script{font-size:1.7rem;margin-bottom:.3rem}
+  .hs-title{font-size:2.25rem}
+  .hs-sub{font-size:.95rem;margin-top:.7rem}
+  .hs-cta{margin-top:1rem;gap:.5rem}
+  .hs-cta .btn{padding:.7rem 1.05rem;font-size:.9rem}
+  .hs-photo{height:38%}
+  .hs-bigword{display:none}
+  .hs-dots{bottom:12px}
+  .collage{top:calc(var(--hdr) + 4px);bottom:52px}
+  .collage-title{font-size:2rem}
+  .hero-bottom{bottom:52px}
+  .s-hero h1{font-size:2.1rem}
+  .giant{font-size:min(9.5rem,38vw)}
+  .stats .container,.why-grid,.course-grid{min-width:0}
+}
+@media (max-width:380px){
+  .pill .brand b{font-size:.95rem}
+  .pill-btn{padding:.6rem .75rem;font-size:.8rem}
+  .hs-title{font-size:2rem}
+  .s-hero h1{font-size:1.9rem}
+}
+@media (max-width:420px){
+  .hs-cta{max-width:calc(100% - 52px)}
+  .s-hero .hs-cta{flex-wrap:nowrap}
+  .hs-cta .btn{padding:.68rem .8rem;font-size:.82rem;white-space:nowrap}
+}
 </style>
 <script>
 // Missing local photo -> try its data-fallback image, then hide it
